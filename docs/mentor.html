@@ -988,8 +988,11 @@ var CHAVE_LIMPO="onsei:mentor_limpo:"+((s&&s.email)||""),limpar=raiz.querySelect
 var ctx={sala:"",foco:""};try{ctx=JSON.parse(localStorage.getItem("onsei:mentor_ctx")||"null")||ctx}catch(e){}
 function guardaCtx(){try{localStorage.setItem("onsei:mentor_ctx",JSON.stringify(ctx))}catch(e){}}
 function marcaCtx(){$("[data-ctx-sala]",raiz).forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-ctx-sala")===ctx.sala))});$("[data-ctx-foco]",raiz).forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-ctx-foco")===ctx.foco))})}
-$("[data-ctx-sala]",raiz).forEach(function(b){b.addEventListener("click",function(){ctx.sala=b.getAttribute("data-ctx-sala");guardaCtx();marcaCtx()})});
-$("[data-ctx-foco]",raiz).forEach(function(b){b.addEventListener("click",function(){ctx.foco=b.getAttribute("data-ctx-foco");guardaCtx();marcaCtx()})});
+// Primeira conversa: a saudação espera a sala e a construção, para o mentor já começar no ponto certo.
+var aguardaAbertura=false,avisoEscolha=null;
+function tentaAbrir(){if(aguardaAbertura&&ctx.sala&&ctx.foco){aguardaAbertura=false;if(avisoEscolha){avisoEscolha.remove();avisoEscolha=null}falar("",true)}}
+$("[data-ctx-sala]",raiz).forEach(function(b){b.addEventListener("click",function(){ctx.sala=b.getAttribute("data-ctx-sala");guardaCtx();marcaCtx();tentaAbrir()})});
+$("[data-ctx-foco]",raiz).forEach(function(b){b.addEventListener("click",function(){ctx.foco=b.getAttribute("data-ctx-foco");guardaCtx();marcaCtx();tentaAbrir()})});
 marcaCtx();
 var AVISO_LIMPO="A tela foi limpa. O mentor continua lembrando da conversa.";
 function marca(m){return (m.papel||"")+"|"+String(m.texto||"").slice(0,120)}
@@ -1026,17 +1029,21 @@ function digitando(on){
   status.textContent=on?"digitando…":STATUS;
 }
 function travar(on){ocupado=on;botao.disabled=on;if(mic)mic.disabled=on;$("button",chips).forEach(function(b){b.disabled=on})}
+var ESPERA_ABERTURA="O mentor está lendo o que você registrou no workbook. A primeira mensagem chega em cerca de 20 segundos.",
+    DEMORA="A resposta está demorando mais que o normal. Se nada chegar em instantes, recarregue a página: a conversa continua de onde parou.";
 function falar(texto,abrindo){
   if(ocupado)return;
-  if(!abrindo){hist.push({papel:"pessoa",texto:texto});balao("pessoa",texto)}
-  travar(true);digitando(true);
+  if(!abrindo){aguardaAbertura=false;if(avisoEscolha){avisoEscolha.remove();avisoEscolha=null}hist.push({papel:"pessoa",texto:texto});balao("pessoa",texto)}
+  var esp=abrindo?aviso(ESPERA_ABERTURA):null,dem=null,relD=setTimeout(function(){dem=aviso(DEMORA)},60000);
+  function fim(){clearTimeout(relD);if(esp)esp.remove();if(dem)dem.remove()}
+  travar(true);digitando(true);if(abrindo)status.textContent="lendo os seus registros…";
   chamar({acao:"mentor",sala:ctx.sala,foco:ctx.foco,email:s.email,token:s.token,mensagens:hist.slice(-30)})
     .then(function(r){
-      digitando(false);travar(false);
+      fim();digitando(false);travar(false);
       if(!r||!r.ok){aviso(ERRO[(r&&r.erro)||"servico"]||ERRO.servico);if(!abrindo)hist.pop();return}
       hist.push({papel:"mentor",texto:r.resposta});balao("mentor",r.resposta,hhmm(r.hora));
     })
-    .catch(function(){digitando(false);travar(false);aviso(ERRO.rede);if(!abrindo)hist.pop()});
+    .catch(function(){fim();digitando(false);travar(false);aviso(ERRO.rede);if(!abrindo)hist.pop()});
 }
 // ---------- Mensagem de voz: segure o microfone para gravar e solte para enviar; um toque rápido grava até tocar em Enviar ----------
 var mic=form.querySelector("[data-mentor-mic]"),grava=form.querySelector("[data-mentor-grava]"),
@@ -1122,7 +1129,8 @@ chamar({acao:"mentor_historico",email:s.email,token:s.token}).then(function(r){
     if(desde>=0)aviso(AVISO_LIMPO);
     r.mensagens.forEach(function(m,i){hist.push({papel:m.papel,texto:m.texto});if(i>desde)balao(m.papel,m.texto,hhmm(m.hora))});
   }else if(r&&r.erro==="sessao"){aviso(ERRO.sessao);form.hidden=true;chips.hidden=true}
-  else falar("",true);
+  else if(ctx.sala&&ctx.foco)falar("",true);
+  else{aguardaAbertura=true;avisoEscolha=aviso("Para começar, escolha no alto da conversa a sua sala e o que o grupo está construindo: a missão ou a visão 2028.")}
 }).catch(function(){lista.innerHTML="";aviso(ERRO.rede)});
 if(limpar)limpar.addEventListener("click",function(){
   if(!hist.length||ocupado)return;
