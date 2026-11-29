@@ -179,6 +179,10 @@ def bloco_html(b, enc):
                       '</summary><ul>' + "".join(f"<li>{p}</li>" for p in it["pontos"]) + "</ul></details>")
             if it.get("exemplo"):
                 o += f'<div class="exemplo"><span>EXEMPLO, APENAS ILUSTRATIVO</span>{it["exemplo"]}</div>'
+            if it.get("mentor") and not PROF:
+                o += (f'<div class="pede-mentor"><span class="disco" style="--tom:#B04A1C">{icone("compass", tam=22)}</span>'
+                      f'<span><b>Mentor da missão e da visão.</b> Peça: {e(it["mentor"])}</span>'
+                      '<a class="btn btn--mentor" href="mentor.html" target="_blank" rel="noopener">Abrir o mentor</a></div>')
             if it["campos"]:
                 o += '<div class="registro"><span class="registro__t">O SEU REGISTRO</span>' + "".join(campo(c) for c in it["campos"]) + "</div>"
             if it.get("aviso"):
@@ -248,7 +252,7 @@ def caminho_html(atual, grande=False):
 
 def pagina(titulo, corpo, pg, fontes_css, extra_js="", n_enc=None):
     nav = "" if PROF else ('<nav class="nav"><a href="index.html">Meu mapa</a><a href="preparacao.html">Antes do encontro</a>'
-                           '<a href="e3.html">Encontro extra</a><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span>')
+                           '<a href="e3.html">Encontro extra</a><a href="mentor.html">Mentor</a><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span>')
     if n_enc is None:
         n_enc = int(pg[1:]) if pg.startswith("e") and pg[1:].isdigit() else 0
     cfg = "" if PROF else f'<script>window.CM4AI={{api:{json.dumps(API)},encontro:{n_enc}}};</script>'
@@ -306,6 +310,86 @@ ol.pergs{margin:4px 0 12px;padding-left:22px}ol.pergs li{font-weight:700;margin:
 .voz--ocupado .voz__msg::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid #B04A1C;
   border-right-color:transparent;border-radius:50%;animation:gira .8s linear infinite;vertical-align:-2px}
 textarea.sugerido{border-color:#E7B59C;background:#FDF6F1}
+/* ---------- Mentor de experimentos: conversa no estilo de aplicativo de mensagens ---------- */
+.mentorx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.zap{display:flex;flex-direction:column;height:min(78vh,760px);min-height:520px;border-radius:22px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 10px 30px rgba(42,33,28,.12);background:#EFE6DA}
+.zap__topo{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--tinta);color:#FBEEE5}
+.zap__av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--lar);display:flex;align-items:center;justify-content:center}
+.zap__topo b{display:block;font-size:16px;line-height:1.2}
+.zap__topo i{font-style:normal;font-size:12.5px;color:#D9CBBE}
+.zap__fundo{flex:1;overflow-y:auto;padding:18px 14px 10px;display:flex;flex-direction:column;gap:8px;
+  background-color:#EFE6DA;background-image:radial-gradient(rgba(201,162,77,.22) 1.2px,transparent 1.3px),radial-gradient(rgba(176,74,28,.08) 1.2px,transparent 1.3px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
+.zap__msg{max-width:84%;padding:9px 12px 6px;border-radius:14px;font-size:15.5px;line-height:1.5;color:var(--tinta);box-shadow:0 1px 1.5px rgba(42,33,28,.12);position:relative;word-wrap:break-word}
+.zap__msg p{margin:0 0 .45em}
+.zap__msg p:last-child{margin:0}
+.zap__msg ul,.zap__msg ol{margin:.2em 0 .45em;padding-left:1.2em}
+.zap__msg li{margin:.1em 0}
+.zap__msg--mentor{align-self:flex-start;background:#FFFFFF;border-top-left-radius:4px}
+.zap__msg--pessoa{align-self:flex-end;background:#FCDCC8;border-top-right-radius:4px}
+.zap__meta{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:11.5px;color:var(--fraco);margin-top:2px}
+.zap__visto{color:#2F6B6F;font-weight:700;letter-spacing:-2px}
+.zap__copiar{font:inherit;font-size:11.5px;font-weight:600;color:var(--lar);background:none;border:0;padding:0;cursor:pointer}
+.zap__aviso{align-self:center;max-width:90%;text-align:center;font-size:13.5px;background:#FFF6E6;color:var(--corpo);border-radius:10px;padding:7px 12px;box-shadow:0 1px 1px rgba(42,33,28,.08)}
+.zap__aviso .btn{display:inline-block;margin-top:8px}
+.zap__digitando{display:flex;gap:5px;padding:12px 14px}
+.zap__digitando span{width:8px;height:8px;border-radius:50%;background:var(--fraco);opacity:.4;animation:zapd 1.2s infinite}
+.zap__digitando span:nth-child(2){animation-delay:.2s}
+.zap__digitando span:nth-child(3){animation-delay:.4s}
+.zap__chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#E7DCCD}
+.zap__chips button{flex:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--tinta);background:#FFFFFF;border:1px solid var(--linha);border-radius:999px;padding:6px 12px;cursor:pointer}
+.zap__chips button:hover{border-color:var(--lar);color:var(--lar)}
+.zap__chips button:disabled{opacity:.5;cursor:default}
+.zap__barra{display:flex;align-items:flex-end;gap:10px;padding:10px 12px;background:#E7DCCD}
+.zap__barra textarea{flex:1;resize:none;font:inherit;font-size:15.5px;line-height:1.45;border:0;border-radius:22px;padding:10px 16px;background:#fff;color:var(--tinta);max-height:140px;outline-offset:2px}
+.zap__barra button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--lar);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.zap__barra button:disabled{opacity:.55;cursor:default}
+.zap__barra [hidden]{display:none!important}
+.zap__mic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s,background .15s}
+.zap__barra--gravando .zap__mic{background:#C8372A;transform:scale(1.14);box-shadow:0 0 0 7px rgba(200,55,42,.18)}
+.zap__grava{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:46px;background:#fff;border-radius:23px;padding:0 4px 0 6px}
+.zap__barra .zap__grava-x{width:38px;height:38px;background:transparent}
+.zap__barra .zap__grava-ok{width:38px;height:38px;margin-left:auto}
+.zap__ponto{flex:none;width:10px;height:10px;border-radius:50%;background:#C8372A;animation:zapp 1s infinite}
+.zap__grava-t{flex:none;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tinta)}
+.zap__grava-dica{flex:1;min-width:0;font-size:13.5px;color:var(--fraco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zap__msg--audio{min-width:min(270px,84%)}
+.zap__audio{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.zap__audio-ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lar);display:flex;align-items:center;justify-content:center}
+.zap__onda{flex:1;display:flex;align-items:center;gap:2px;height:24px}
+.zap__onda i{flex:1;max-width:4px;height:35%;border-radius:2px;background:#B04A1C;opacity:.5}
+.zap__onda i:nth-child(2n){height:60%}
+.zap__onda i:nth-child(3n){height:85%}
+.zap__onda i:nth-child(5n){height:45%}
+.zap__onda i:nth-child(7n){height:100%}
+.zap__audio-dur{flex:none;font-size:12.5px;color:var(--corpo);font-variant-numeric:tabular-nums}
+.zap__transc{margin:0;padding-top:6px;border-top:1px solid rgba(176,74,28,.2);font-size:14.5px;color:var(--corpo)}
+.mentorx__lado{display:flex;flex-direction:column;gap:14px}
+.mentorx__card{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:18px 20px}
+.mentorx__card h3{font-size:18px;margin:0 0 .5em}
+.mentorx__card p{margin:0;font-size:15px}
+.mentorx__passos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mentorx__passos li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.mentorx__passos .disco{flex:none;width:38px;height:38px}
+.mentorx__passos b{display:block;color:var(--tinta)}
+.mentorx{grid-template-columns:1fr}
+.zap{height:76vh}
+.zap__chips{flex-wrap:nowrap;overflow-x:auto}
+.zap__limpar{margin-left:auto;flex:none;background:transparent;border:1px solid rgba(251,238,229,.45);color:#FBEEE5;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;line-height:1.2;cursor:pointer}
+.zap__limpar:hover{background:rgba(251,238,229,.12)}
+/* Mentor da rede de campeões: conversa e painel da rede lado a lado */
+.mentorx--rede{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.mentorx--rede{grid-template-columns:1fr}
+@media (max-width:860px){.mentorx{grid-template-columns:1fr}.zap{height:76vh}.zap__chips{flex-wrap:nowrap;overflow-x:auto}}
+@media (max-width:900px){.mentorx--rede{grid-template-columns:1fr}}
+.zap [hidden]{display:none!important}
+.zap__ctx{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px 14px;background:#F6F2EC;border-bottom:1px solid var(--linha)}
+.zap__ctx span{font-size:12.5px;font-weight:700;letter-spacing:1px;color:var(--fraco);text-transform:uppercase}
+.zap__ctx div{display:flex;gap:6px;align-items:center}
+.zap__ctx button{border:1.5px solid var(--linha);background:#fff;border-radius:16px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--tinta)}
+.zap__ctx button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#FBEEE5;font-weight:700}
+.pede-mentor{display:flex;gap:12px;align-items:center;margin:12px 0;padding:10px 14px;border-radius:14px;background:#F1ECE4;border-left:6px solid #B04A1C}
+.pede-mentor b{color:var(--tinta)}.pede-mentor a{margin-left:auto;white-space:nowrap}
+@media (max-width:760px){.pede-mentor{flex-wrap:wrap}.pede-mentor a{margin-left:0}}
 """
 
 
@@ -336,6 +420,56 @@ def trava_html(fst):
             'a sua história do futuro, até domingo, 29 de novembro.</p></section>'
             '<section class="bloco bloco--abre"><div class="trava__acao"><a class="btn btn--mentor btn--grande" href="preparacao.html">Responder à atividade antes do encontro</a></div>'
             '<h3>Onde estamos no caminho</h3>' + caminho_html("prep") + '</section></div>')
+
+
+def trava_mentor_html():
+    """Antes do dia 30/11, a página do mentor mostra só o aviso; o instrutor e ?previa abrem a página completa."""
+    js = ('(function(){var p=/[?&]previa\\b/.test(location.search);try{var s=JSON.parse(localStorage.getItem("onsei:sessao")||"null");'
+          'if(s&&s.instr)p=true}catch(x){}if(!p&&new Date()<new Date("' + ABRE_ENC + 'T00:00:00-03:00"))'
+          'document.documentElement.classList.add("fechado")})();')
+    return ('<script>' + js + '</script><div class="trava" data-trava>'
+            '<section class="capa" style="--tom:#B04A1C"><p class="capa__k">ENCONTRO EXTRA · 30 DE NOVEMBRO DE 2026 · 14H</p>'
+            '<h1>O mentor abre <em>no dia do encontro</em></h1>'
+            '<p class="capa__l">O Mentor da missão e da visão acompanha as salas durante o encontro de 30 de novembro. Até lá, a sua tarefa é a atividade antes do encontro: '
+            'a sua história do futuro.</p></section>'
+            '<section class="bloco bloco--abre"><div class="trava__acao"><a class="btn btn--mentor btn--grande" href="preparacao.html">Responder à atividade antes do encontro</a></div></section></div>')
+
+
+MENTOR_CHIPS = ["Teste a nossa frase", "Nos ajude a chegar à história comum", "O que preservar da missão atual?",
+                "A sala não chega a um acordo"]
+
+
+def mentor_html():
+    passos = [("door-open", "#2F6B6F", "A sua sala", "Escolha a sala e o que vocês constroem agora: a missão ou a visão 2028."),
+              ("pen-line", "#B5781E", "O rascunho", "Escreva ou cole a frase da sala, ou os trechos das histórias, e faça o pedido."),
+              ("list-checks", "#B04A1C", "O teste", "O mentor aplica o teste da missão ou da visão e faz uma pergunta por vez."),
+              ("users", "#4E6E8E", "A plenária", "A frase continua sendo da sala; o mentor ajuda a chegar à plenária com ela clara.")]
+    sal = "".join(f'<button type="button" data-ctx-sala="{n}" aria-pressed="false">Sala {n}</button>' for n in (1, 2, 3))
+    foc = ('<button type="button" data-ctx-foco="missao" aria-pressed="false">Missão</button>'
+           '<button type="button" data-ctx-foco="visao" aria-pressed="false">Visão 2028</button>')
+    return (trava_mentor_html() +
+            '<section class="capa" style="--tom:#B04A1C"><p class="capa__k">ENCONTRO EXTRA · SALAS DA MISSÃO E DA VISÃO</p>'
+            '<h1>Mentor da <em>missão e da visão</em></h1>'
+            '<p class="capa__l">Uma conversa para a sua sala chegar à frase dela: o mentor conhece o que a EI construiu na imersão, aplica o teste da missão e o da visão '
+            'e faz perguntas, uma por vez, a partir do que vocês escrevem.</p></section>'
+            '<div class="mentorx"><div class="zap" data-mentor data-mentor-on="on-line · EI">'
+            f'<header class="zap__topo"><span class="zap__av">{icone("compass", "#FFFFFF", 24)}</span><div><b>Mentor da missão e da visão</b><i data-mentor-status>on-line · EI</i></div>'
+            '<button type="button" class="zap__limpar" data-mentor-limpar>Limpar conversa</button></header>'
+            f'<div class="zap__ctx"><div><span>A sua sala</span>{sal}</div><div><span>Agora</span>{foc}</div></div>'
+            '<div class="zap__fundo" data-mentor-lista aria-live="polite"></div>'
+            '<div class="zap__chips" data-mentor-chips>' + "".join(f'<button type="button" data-chip="{e(c)}">{e(c)}</button>' for c in MENTOR_CHIPS) + '</div>'
+            f'<form class="zap__barra" data-mentor-form><div class="zap__grava" data-mentor-grava hidden><button type="button" class="zap__grava-x" data-grava-cancelar aria-label="Cancelar o áudio">{icone("trash-2", "#6E6259", 22)}</button>'
+            '<span class="zap__ponto" aria-hidden="true"></span><span class="zap__grava-t" data-grava-tempo>0:00</span><span class="zap__grava-dica" data-grava-dica>Solte para enviar</span>'
+            f'<button type="button" class="zap__grava-ok" data-grava-enviar aria-label="Enviar o áudio" hidden>{icone("send-horizontal", "#FFFFFF", 20)}</button></div>'
+            '<textarea rows="1" placeholder="Escreva uma mensagem" aria-label="A sua mensagem"></textarea>'
+            f'<button type="button" class="zap__mic" data-mentor-mic aria-label="Segure para gravar uma mensagem de voz" hidden>{icone("mic", "#FFFFFF", 22)}</button>'
+            f'<button type="submit" aria-label="Enviar">{icone("send-horizontal", "#FFFFFF", 22)}</button></form></div>'
+            '<aside class="mentorx__lado"><div class="mentorx__card"><h3>Como o mentor ajuda</h3><ul class="mentorx__passos">'
+            + "".join(f'<li><span class="disco" style="--tom:{t}">{icone(ic, "#FFFFFF", 20)}</span><span><b>{e(ti)}</b>{e(tx)}</span></li>' for ic, t, ti, tx in passos) +
+            '</ul></div><div class="mentorx__card"><h3>Reserva</h3><p>As mensagens são processadas pela API da Anthropic e ficam na planilha privada do encontro, aberta apenas ao Gino Terentim. '
+            'O que cada sala escreve, sem nomes, ajuda o mentor a formular as perguntas que faz às outras salas; ele nunca cita nem atribui o que alguém escreveu. '
+            'As mensagens de voz são transcritas pela OpenAI: fica só o texto, e o áudio não é guardado. Use o papel das pessoas, e não o nome.</p></div>'
+            '<div class="mentorx__card"><h3>Dúvidas sobre o método</h3><p>O mentor conversa sobre a frase da sua sala. Para uma dúvida sobre a atividade, chame o Gino Terentim no Zoom.</p></div></aside></div>')
 
 
 def encontro_html(enc):
@@ -472,4 +606,6 @@ else:
           '<div data-p-lista></div></div></section>')
     open(os.path.join(D, "painel.html"), "w", encoding="utf-8").write(pagina(f"Painel de dúvidas · {TITULO}", pn, "painel", F, PAINEL_JS))
     open(os.path.join(D, "mentoria.html"), "w", encoding="utf-8").write(pagina(f"{TITULO} · Mentoria", m, "mentoria", F))
+    MJS = open(os.path.join(RAIZ, "src", "mentor.js"), encoding="utf-8").read()
+    open(os.path.join(D, "mentor.html"), "w", encoding="utf-8").write(pagina(f"{TITULO} · Mentor da missão e da visão", mentor_html(), "mentor", F, MJS))
     print("site ok")

@@ -356,9 +356,89 @@ ol.pergs{margin:4px 0 12px;padding-left:22px}ol.pergs li{font-weight:700;margin:
 .voz--ocupado .voz__msg::after{content:"";display:inline-block;width:14px;height:14px;margin-left:8px;border:2px solid #B04A1C;
   border-right-color:transparent;border-radius:50%;animation:gira .8s linear infinite;vertical-align:-2px}
 textarea.sugerido{border-color:#E7B59C;background:#FDF6F1}
+/* ---------- Mentor de experimentos: conversa no estilo de aplicativo de mensagens ---------- */
+.mentorx{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:24px;margin-top:28px;align-items:start}
+.zap{display:flex;flex-direction:column;height:min(78vh,760px);min-height:520px;border-radius:22px;overflow:hidden;border:1px solid var(--linha);box-shadow:0 10px 30px rgba(42,33,28,.12);background:#EFE6DA}
+.zap__topo{display:flex;align-items:center;gap:12px;padding:12px 16px;background:var(--tinta);color:#FBEEE5}
+.zap__av{flex:none;width:44px;height:44px;border-radius:50%;background:var(--lar);display:flex;align-items:center;justify-content:center}
+.zap__topo b{display:block;font-size:16px;line-height:1.2}
+.zap__topo i{font-style:normal;font-size:12.5px;color:#D9CBBE}
+.zap__fundo{flex:1;overflow-y:auto;padding:18px 14px 10px;display:flex;flex-direction:column;gap:8px;
+  background-color:#EFE6DA;background-image:radial-gradient(rgba(201,162,77,.22) 1.2px,transparent 1.3px),radial-gradient(rgba(176,74,28,.08) 1.2px,transparent 1.3px);background-size:26px 26px,26px 26px;background-position:0 0,13px 13px}
+.zap__msg{max-width:84%;padding:9px 12px 6px;border-radius:14px;font-size:15.5px;line-height:1.5;color:var(--tinta);box-shadow:0 1px 1.5px rgba(42,33,28,.12);position:relative;word-wrap:break-word}
+.zap__msg p{margin:0 0 .45em}
+.zap__msg p:last-child{margin:0}
+.zap__msg ul,.zap__msg ol{margin:.2em 0 .45em;padding-left:1.2em}
+.zap__msg li{margin:.1em 0}
+.zap__msg--mentor{align-self:flex-start;background:#FFFFFF;border-top-left-radius:4px}
+.zap__msg--pessoa{align-self:flex-end;background:#FCDCC8;border-top-right-radius:4px}
+.zap__meta{display:flex;justify-content:flex-end;align-items:center;gap:8px;font-size:11.5px;color:var(--fraco);margin-top:2px}
+.zap__visto{color:#2F6B6F;font-weight:700;letter-spacing:-2px}
+.zap__copiar{font:inherit;font-size:11.5px;font-weight:600;color:var(--lar);background:none;border:0;padding:0;cursor:pointer}
+.zap__aviso{align-self:center;max-width:90%;text-align:center;font-size:13.5px;background:#FFF6E6;color:var(--corpo);border-radius:10px;padding:7px 12px;box-shadow:0 1px 1px rgba(42,33,28,.08)}
+.zap__aviso .btn{display:inline-block;margin-top:8px}
+.zap__digitando{display:flex;gap:5px;padding:12px 14px}
+.zap__digitando span{width:8px;height:8px;border-radius:50%;background:var(--fraco);opacity:.4;animation:zapd 1.2s infinite}
+.zap__digitando span:nth-child(2){animation-delay:.2s}
+.zap__digitando span:nth-child(3){animation-delay:.4s}
+.zap__chips{display:flex;flex-wrap:wrap;gap:8px;padding:8px 12px;background:#E7DCCD}
+.zap__chips button{flex:none;font:inherit;font-size:13.5px;font-weight:600;color:var(--tinta);background:#FFFFFF;border:1px solid var(--linha);border-radius:999px;padding:6px 12px;cursor:pointer}
+.zap__chips button:hover{border-color:var(--lar);color:var(--lar)}
+.zap__chips button:disabled{opacity:.5;cursor:default}
+.zap__barra{display:flex;align-items:flex-end;gap:10px;padding:10px 12px;background:#E7DCCD}
+.zap__barra textarea{flex:1;resize:none;font:inherit;font-size:15.5px;line-height:1.45;border:0;border-radius:22px;padding:10px 16px;background:#fff;color:var(--tinta);max-height:140px;outline-offset:2px}
+.zap__barra button{flex:none;width:46px;height:46px;border-radius:50%;border:0;background:var(--lar);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.zap__barra button:disabled{opacity:.55;cursor:default}
+.zap__barra [hidden]{display:none!important}
+.zap__mic{touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:transform .15s,background .15s}
+.zap__barra--gravando .zap__mic{background:#C8372A;transform:scale(1.14);box-shadow:0 0 0 7px rgba(200,55,42,.18)}
+.zap__grava{flex:1;min-width:0;display:flex;align-items:center;gap:12px;min-height:46px;background:#fff;border-radius:23px;padding:0 4px 0 6px}
+.zap__barra .zap__grava-x{width:38px;height:38px;background:transparent}
+.zap__barra .zap__grava-ok{width:38px;height:38px;margin-left:auto}
+.zap__ponto{flex:none;width:10px;height:10px;border-radius:50%;background:#C8372A;animation:zapp 1s infinite}
+.zap__grava-t{flex:none;font-weight:700;font-variant-numeric:tabular-nums;color:var(--tinta)}
+.zap__grava-dica{flex:1;min-width:0;font-size:13.5px;color:var(--fraco);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.zap__msg--audio{min-width:min(270px,84%)}
+.zap__audio{display:flex;align-items:center;gap:10px;margin:2px 0 6px}
+.zap__audio-ic{flex:none;width:34px;height:34px;border-radius:50%;background:var(--lar);display:flex;align-items:center;justify-content:center}
+.zap__onda{flex:1;display:flex;align-items:center;gap:2px;height:24px}
+.zap__onda i{flex:1;max-width:4px;height:35%;border-radius:2px;background:#B04A1C;opacity:.5}
+.zap__onda i:nth-child(2n){height:60%}
+.zap__onda i:nth-child(3n){height:85%}
+.zap__onda i:nth-child(5n){height:45%}
+.zap__onda i:nth-child(7n){height:100%}
+.zap__audio-dur{flex:none;font-size:12.5px;color:var(--corpo);font-variant-numeric:tabular-nums}
+.zap__transc{margin:0;padding-top:6px;border-top:1px solid rgba(176,74,28,.2);font-size:14.5px;color:var(--corpo)}
+.mentorx__lado{display:flex;flex-direction:column;gap:14px}
+.mentorx__card{background:var(--papel);border:1px solid var(--linha);border-radius:16px;padding:18px 20px}
+.mentorx__card h3{font-size:18px;margin:0 0 .5em}
+.mentorx__card p{margin:0;font-size:15px}
+.mentorx__passos{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
+.mentorx__passos li{display:flex;gap:12px;align-items:flex-start;font-size:15px}
+.mentorx__passos .disco{flex:none;width:38px;height:38px}
+.mentorx__passos b{display:block;color:var(--tinta)}
+.mentorx{grid-template-columns:1fr}
+.zap{height:76vh}
+.zap__chips{flex-wrap:nowrap;overflow-x:auto}
+.zap__limpar{margin-left:auto;flex:none;background:transparent;border:1px solid rgba(251,238,229,.45);color:#FBEEE5;border-radius:999px;padding:6px 12px;font:inherit;font-size:12.5px;line-height:1.2;cursor:pointer}
+.zap__limpar:hover{background:rgba(251,238,229,.12)}
+/* Mentor da rede de campeões: conversa e painel da rede lado a lado */
+.mentorx--rede{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+.mentorx--rede{grid-template-columns:1fr}
+@media (max-width:860px){.mentorx{grid-template-columns:1fr}.zap{height:76vh}.zap__chips{flex-wrap:nowrap;overflow-x:auto}}
+@media (max-width:900px){.mentorx--rede{grid-template-columns:1fr}}
+.zap [hidden]{display:none!important}
+.zap__ctx{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;padding:8px 14px;background:#F6F2EC;border-bottom:1px solid var(--linha)}
+.zap__ctx span{font-size:12.5px;font-weight:700;letter-spacing:1px;color:var(--fraco);text-transform:uppercase}
+.zap__ctx div{display:flex;gap:6px;align-items:center}
+.zap__ctx button{border:1.5px solid var(--linha);background:#fff;border-radius:16px;padding:4px 12px;font:inherit;font-size:14px;cursor:pointer;color:var(--tinta)}
+.zap__ctx button[aria-pressed=true]{background:var(--tinta);border-color:var(--tinta);color:#FBEEE5;font-weight:700}
+.pede-mentor{display:flex;gap:12px;align-items:center;margin:12px 0;padding:10px 14px;border-radius:14px;background:#F1ECE4;border-left:6px solid #B04A1C}
+.pede-mentor b{color:var(--tinta)}.pede-mentor a{margin-left:auto;white-space:nowrap}
+@media (max-width:760px){.pede-mentor{flex-wrap:wrap}.pede-mentor a{margin-left:0}}
 </style></head>
 <body data-pg="mentoria">
-<header class="topo"><a class="marca" href="index.html"><img src="logo-gt-mark.png" alt=""><span><b>GINO TERENTIM</b><i>RETHINKING LEARNING</i></span></a><nav class="nav"><a href="index.html">Meu mapa</a><a href="preparacao.html">Antes do encontro</a><a href="e3.html">Encontro extra</a><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span></header>
+<header class="topo"><a class="marca" href="index.html"><img src="logo-gt-mark.png" alt=""><span><b>GINO TERENTIM</b><i>RETHINKING LEARNING</i></span></a><nav class="nav"><a href="index.html">Meu mapa</a><a href="preparacao.html">Antes do encontro</a><a href="e3.html">Encontro extra</a><a href="mentor.html">Mentor</a><a href="mentoria.html">Mentoria</a></nav><span class="conta" data-conta></span></header>
 <main><section class="capa" style="--tom:#E5662C"><p class="capa__k">DEPOIS DO ENCONTRO</p><h1>Dúvidas para o <em>Gino Terentim</em></h1><p class="capa__l">Pergunte sobre o método e sobre as atividades do encontro. A dúvida chega ao Gino Terentim, e a resposta volta para a sua página do workbook e para o seu e-mail.</p></section><section class="bloco bloco--abre"><div class="abas" role="tablist" aria-label="Dúvidas para o Gino Terentim"><button type="button" class="aba" role="tab" id="aba-nova" aria-controls="painel-nova" aria-selected="true" data-aba="nova"><svg  class="lucide lucide-message-square-plus"  xmlns="http://www.w3.org/2000/svg"  width="22"  height="22"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z" />  <path d="M12 8v6" />  <path d="M9 11h6" /></svg>Nova dúvida</button><button type="button" class="aba" role="tab" id="aba-enviadas" aria-controls="painel-enviadas" aria-selected="false" tabindex="-1" data-aba="enviadas"><svg  class="lucide lucide-inbox"  xmlns="http://www.w3.org/2000/svg"  width="22"  height="22"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round">  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />  <path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" /></svg>Dúvidas enviadas<span class="selo-n" data-naolidas-aba hidden></span></button></div><div class="aba__painel" role="tabpanel" id="painel-nova" aria-labelledby="aba-nova" data-painel-aba="nova"><h2>Como <em>perguntar</em></h2><ol class="passos"><li>Entre no workbook com o e-mail da inscrição e o seu código de quatro números.</li><li>Em cada atividade, use o botão <b>Perguntar ao mentor sobre esta atividade</b>. Para uma dúvida geral, use o botão abaixo.</li><li>A resposta aparece na aba <b>Dúvidas enviadas</b> e junto da atividade, e chega no seu e-mail. No menu, o item Mentoria mostra quantas respostas você ainda não leu.</li></ol><div class="duvidas" data-duvida="Dúvida geral"><p class="mentor"><button type="button" class="btn btn--mentor" data-duvida-abrir>Escrever uma dúvida geral</button></p><div class="duvidas__form" hidden><label class="duvidas__l">A sua dúvida para o Gino Terentim<textarea rows="4" placeholder="Escreva a dúvida com o contexto da atividade. Use o papel das pessoas, e não o nome."></textarea></label><div class="duvidas__acoes"><button type="button" class="btn" data-duvida-enviar>Enviar a dúvida</button><button type="button" class="btn btn--sec" data-duvida-cancelar>Cancelar</button></div></div><p class="duvidas__msg" aria-live="polite"></p><div class="duvidas__lista"></div></div><div class="cards3"><div><b>Reserva</b><p>As dúvidas ficam na planilha privada do encontro, aberta apenas ao Gino Terentim. Use o papel das pessoas, e não o nome, e mantenha fora do texto os dados reservados da sua organização.</p></div><div><b>Uma boa pergunta</b><p>Traz o contexto, o que você já tentou e o ponto exato da dúvida.</p></div><div><b>Prazo</b><p>As dúvidas ficam abertas até 14 de dezembro de 2026, duas semanas depois do encontro.</p></div></div><article class="regua"><h3>Exemplo de pergunta, apenas ilustrativo</h3><p>“No teste da missão, como saber se um verbo de ação se entende fora da área? Na minha sala, “habilitar” dividiu o grupo.”</p></article></div><div class="aba__painel" role="tabpanel" id="painel-enviadas" aria-labelledby="aba-enviadas" data-painel-aba="enviadas" hidden><h2>As suas <em>dúvidas</em></h2><p class="aba__nota">Cada resposta nova chega com o selo <b>Nova</b> e passa a constar como lida quando você abre esta aba.</p><div class="duvidas__todas" data-duvidas-todas></div></div></section></main>
 <footer class="rodape"><span>Workshop EI · ONS · Encontro extra de missão e visão · 30 de novembro de 2026</span><span>Rethinking Learning</span></footer>
 <script>window.CM4AI={api:"https://script.google.com/macros/s/AKfycbyO8p_XcFaJMXwX0FV_MK3a9ycy9ax4qn8s0cKMPbNWPLliEh7QlflWacWjEL1faAO4/exec",encontro:0};</script><script>(function(){

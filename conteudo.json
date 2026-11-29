@@ -117,12 +117,6 @@
        "fonte": "Collins e Porras, 1996; Drucker, 1973"
       },
       {
-       "t": "conceito",
-       "titulo": "O que dizem as referências",
-       "html": "<div class=\"cards3\"><div><b>Collins e Porras · 1996</b><p><i>Building your company’s vision, Harvard Business Review.</i> Propósito é a razão de ser da organização: permanente, como uma estrela-guia, perseguida e nunca alcançada. A visão é um futuro desejado, com meta e prazo.</p></div><div><b>Drucker · 1973; 2008</b><p><i>Management: tasks, responsibilities, practices; The five most important questions.</i> A missão responde: qual é o nosso negócio, quem é o cliente, o que ele valoriza. Curta e focada, a ponto de caber numa camiseta.</p></div><div><b>Sinek · 2009</b><p><i>Start with why.</i> Por quê (a crença), como (o diferencial) e o quê (o que se faz): propósito no centro, missão em volta.</p></div><div><b>Kaplan e Norton · 2008</b><p><i>Mastering the management system, Harvard Business Review.</i> Chamam de missão a razão de existir, em uma ou duas frases; a visão olha de 3 a 10 anos à frente.</p></div></div><p><b>Os termos se sobrepõem na literatura.</b> O combinado da EI: propósito diz por quê; missão diz o quê, para quem e como; visão diz onde e quando.</p>",
-       "fonte": "Collins e Porras, 1996; Drucker, 1973 e 2008; Sinek, 2009; Kaplan e Norton, 2008"
-      },
-      {
        "t": "atividade",
        "id": "a1",
        "titulo": "Propósito, missão ou visão?",
@@ -261,7 +255,7 @@
          "15 min"
         ]
        ],
-       "exemplo": "<p>“Preservaríamos os dados; incomoda a frase falar só de planejamento.”</p>",
+       "exemplo": "",
        "campos": [
         {
          "k": "e3.a2.pres",
@@ -309,9 +303,8 @@
          "2 min"
         ]
        ],
-       "exemplo": "<p>“Sim: a frase não fala de dados e IA.” A frase vai só no privado de Gino.</p>",
        "campos": [],
-       "aviso": "O voto é anônimo, na enquete do Zoom: nada neste workbook registra o seu voto."
+       "aviso": "O voto é anônimo, na enquete do Zoom: nada neste workbook registra o seu voto. A frase de quem responde sim vai só no privado de Gino."
       },
       {
        "t": "conceito",
@@ -366,6 +359,7 @@
         ]
        ],
        "exemplo": "<p>“Antecipamos falhas da frota para que a operação decida a tempo, com dados que qualquer gestor entende.”</p>",
+       "mentor": "“Teste a nossa frase”",
        "campos": [
         {
          "k": "e3.a4.verde",
@@ -642,6 +636,7 @@
         ]
        ],
        "exemplo": "<p>“Em 2028, a operadora reconhece o Planejamento como a área que antecipa onde investir.”</p>",
+       "mentor": "“Nos ajude a chegar à história comum” e “Teste a nossa frase”",
        "nota_at": "<b>Passos 1 e 2 na Área 3; passo 3 na Área 4.</b> O relator pode gerar no workbook a imagem da história comum.",
        "campos": [
         {
