@@ -464,8 +464,8 @@
        "area": null,
        "perg": "“É uma manhã de 2028 na EI. O que você vê?”",
        "passos": [
-        "Releia a sua história; quem não escreveu, três linhas, só a cena principal. <i>4 min</i>",
-        "Marque o trecho mais forte, para ler na sala. <i>1 min</i>"
+        "No workbook, bloco da visão, releia a sua história e o trecho mais forte; quem não escreveu, três linhas em <b>A Minha História do Futuro</b>. <i>4 min</i>",
+        "No Miro, abra a Área 3, no frame da sua sala: o seu trecho e a sua imagem já estão lá. <i>1 min</i>"
        ],
        "meta": [
         [
@@ -474,11 +474,11 @@
         ],
         [
          "Material",
-         "Workbook · bloco da visão"
+         "Workbook · bloco da visão; Miro · Área 3"
         ],
         [
          "Entrega",
-         "O trecho mais forte"
+         "O trecho para ler no grupo"
         ],
         [
          "Tempo",
@@ -613,9 +613,9 @@
        "area": "Áreas 3 e 4",
        "perg": "“Em 2028, o ONS reconhece a EI como…”",
        "passos": [
-        "Cada um lê o trecho mais forte, em até um minuto, e cola a imagem no frame, se tiver; o grupo escreve a história comum. <i>12 min</i>",
-        "Hoje e 2028: o que é diferente e o que a EI precisa criar. <i>4 min</i>",
-        "Redijam a declaração, em até duas frases, e confiram os atributos. <i>10 min</i>"
+        "<b>Área 3.</b> Cada um lê o seu trecho, já no frame, em até um minuto; o grupo escreve a história comum nos post-its laranja. <i>12 min</i>",
+        "<b>Área 3.</b> O que é diferente de hoje e o que a EI precisa criar. <i>4 min</i>",
+        "<b>Área 4.</b> Redijam a declaração, em até duas frases, e confiram os atributos. <i>10 min</i>"
        ],
        "meta": [
         [
@@ -637,13 +637,13 @@
        ],
        "exemplo": "<p>“Em 2028, a operadora reconhece o Planejamento como a área que antecipa onde investir.”</p>",
        "mentor": "“Nos ajude a chegar à história comum” e “Teste a nossa frase”",
-       "nota_at": "<b>Passos 1 e 2 na Área 3; passo 3 na Área 4.</b> O relator pode gerar no workbook a imagem da história comum.",
+       "nota_at": "<b>Trechos e imagens já estão no frame.</b> Quem não tem trecho usa um post-it em branco. O relator copia a história comum no workbook e pode gerar a imagem dela.",
        "campos": [
         {
          "k": "e3.a7.comum",
          "rotulo": "A História Comum da Minha Sala",
          "linhas": 6,
-         "ph": "A história que a sala quer construir, no presente",
+         "ph": "A história que o grupo quer construir, no presente",
          "voz": {
           "norte": [
            [
