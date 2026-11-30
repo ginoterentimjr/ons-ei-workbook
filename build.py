@@ -393,7 +393,7 @@ textarea.sugerido{border-color:#E7B59C;background:#FDF6F1}
 """
 
 
-def caixa_duvida(atividade, rotulo="Perguntar ao mentor sobre esta atividade"):
+def caixa_duvida(atividade, rotulo="Perguntar ao facilitador sobre essa atividade"):
     return (f'<div class="duvidas" data-duvida="{e(atividade)}"><p class="mentor"><button type="button" class="btn btn--mentor" data-duvida-abrir>{rotulo}</button></p>'
             '<div class="duvidas__form" hidden><label class="duvidas__l">A sua dúvida para o Gino Terentim<textarea rows="4" placeholder="Escreva a dúvida com o contexto da atividade. Use o papel das pessoas, e não o nome."></textarea></label>'
             '<div class="duvidas__acoes"><button type="button" class="btn" data-duvida-enviar>Enviar a dúvida</button><button type="button" class="btn btn--sec" data-duvida-cancelar>Cancelar</button></div></div>'
@@ -582,7 +582,7 @@ else:
          '<div class="aba__painel" role="tabpanel" id="painel-nova" aria-labelledby="aba-nova" data-painel-aba="nova">'
          '<h2>Como <em>perguntar</em></h2><ol class="passos">'
          '<li>Entre no workbook com o e-mail da inscrição e o seu código de quatro números.</li>'
-         '<li>Em cada atividade, use o botão <b>Perguntar ao mentor sobre esta atividade</b>. Para uma dúvida geral, use o botão abaixo.</li>'
+         '<li>Em cada atividade, use o botão <b>Perguntar ao facilitador sobre essa atividade</b>. Para uma dúvida geral, use o botão abaixo.</li>'
          '<li>A resposta aparece na aba <b>Dúvidas enviadas</b> e junto da atividade, e chega no seu e-mail. No menu, o item Mentoria mostra quantas respostas você ainda não leu.</li></ol>'
          + caixa_duvida("Dúvida geral", "Escrever uma dúvida geral") +
          '<div class="cards3"><div><b>Reserva</b><p>As dúvidas ficam na planilha privada do encontro, aberta apenas ao Gino Terentim. Use o papel das pessoas, e não o nome, e mantenha fora do texto os dados reservados da sua organização.</p></div>'
