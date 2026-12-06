@@ -207,11 +207,13 @@ function inercia(){
   };
   anim = requestAnimationFrame(passo);
 }
-function encaixar(alvo){
-  const ini = pos, fim = alvo !== undefined ? alvo : Math.round(pos), dur = alvo !== undefined ? 2600 : 380, t0 = performance.now();
+let alvoAtual = null;
+function encaixar(alvo, d){
+  alvoAtual = alvo !== undefined ? alvo : Math.round(pos);
+  const ini = pos, fim = alvo !== undefined ? alvo : Math.round(pos), dur = d || (alvo !== undefined ? 2600 : 380), t0 = performance.now();
   const ease = alvo !== undefined ? (t => 1 - Math.pow(1 - t, 4)) : (t => 1 - Math.pow(1 - t, 3));
   cancelAnimationFrame(anim);
-  const passo = now => { const t = Math.min(1, (now - t0) / dur); pos = ini + (fim - ini) * ease(t); render(); if (t < 1) anim = requestAnimationFrame(passo); };
+  const passo = now => { const t = Math.min(1, (now - t0) / dur); pos = ini + (fim - ini) * ease(t); render(); if (t < 1) anim = requestAnimationFrame(passo); else alvoAtual = null; };
   anim = requestAnimationFrame(passo);
 }
 function tocar(e){
@@ -219,9 +221,9 @@ function tocar(e){
   if (hit.closest('.marca')) return;
   const i = els.indexOf(el), d = dist(i);
   if (Math.abs(d) < .5) el.classList.toggle('virada');
-  else encaixar(pos + d);
+  else encaixar(Math.round(pos + d), 420);
 }
-function ir(k){ if (N()) encaixar(Math.round(pos) + k); }
+function ir(k){ if (!N()) return; const base = alvoAtual !== null ? alvoAtual : Math.round(pos); encaixar(base + k, 420); }
 document.getElementById('bAnt').onclick = () => ir(-1);
 document.getElementById('bProx').onclick = () => ir(1);
 document.getElementById('bSortear').onclick = () => {
