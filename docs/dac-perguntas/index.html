@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1B1512">
+<title>Perguntas para decidir · DAC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F6F2EC;--ink:#2A211C;--body:#5A5045;--mut:#8D8377;--rule:#E2D9CD;--card:#FFFFFF;--or:#E5662C;--esc:#1B1512;--creme:#FBEEE5}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;background:var(--bg);color:var(--ink);font-family:Poppins,system-ui,sans-serif;overflow:hidden;overscroll-behavior:none}
+body{display:flex;flex-direction:column;height:100dvh;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
+svg.i{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+header{background:var(--esc);color:var(--creme);padding:12px 16px 14px;position:relative;overflow:hidden}
+header:after{content:"";position:absolute;right:-30px;top:-40px;width:150px;height:150px;border-radius:50%;border:1px solid rgba(201,162,77,.35);box-shadow:0 0 0 18px rgba(201,162,77,.08),0 0 0 36px rgba(201,162,77,.05)}
+.brand{display:flex;align-items:center;gap:8px;font-size:9.5px;letter-spacing:.2em;font-weight:600;color:#C9A24D;padding-right:118px;line-height:1.3}
+.brand img{height:20px}
+h1{font-size:19px;line-height:1.2;font-weight:700;margin-top:8px}h1 em{font-style:normal;color:var(--or)}
+.sub{font-size:11.5px;color:#D9CBBE;margin-top:2px}
+.hbtn{position:absolute;right:12px;top:12px;display:flex;gap:8px;z-index:2}
+.hbtn button{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);color:var(--creme);border-radius:20px;height:34px;padding:0 12px;display:flex;align-items:center;gap:6px;font:600 12px Poppins}
+.hbtn button.on{background:var(--or);border-color:var(--or)}
+.filtros{display:flex;gap:8px;overflow-x:auto;padding:12px 16px 4px;scrollbar-width:none;flex:none}
+.filtros::-webkit-scrollbar{display:none}
+.chip{flex:none;display:flex;align-items:center;gap:6px;height:36px;padding:0 13px;border-radius:18px;border:1.5px solid var(--rule);background:#fff;font:600 12.5px Poppins;color:var(--body)}
+.chip svg{width:16px;height:16px}
+.chip.on{color:#fff;border-color:var(--c,#2A211C);background:var(--c,#2A211C)}
+.chip .n{font-weight:500;opacity:.75}
+.palco{flex:1;position:relative;perspective:1100px;touch-action:pan-y;user-select:none;-webkit-user-select:none;min-height:0}
+.carta{position:absolute;left:50%;top:50%;width:min(80vw,360px);height:min(calc(100% - 20px),520px);margin-left:calc(min(80vw,360px)/-2);will-change:transform;transform-style:preserve-3d}
+.carta .q,.carta .pe,.carta .rot,.carta .num{opacity:var(--fade,1);transition:opacity .15s}
+.carta .flip{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.carta.virada .flip{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--rule);display:flex;flex-direction:column}
+.frente .faixa{height:108px;background:var(--c);position:relative;flex:none}
+.frente .deco{position:absolute;inset:0;overflow:hidden}.frente .deco:before{content:"";position:absolute;right:-40px;top:-50px;width:180px;height:180px;border-radius:50%;border:2px solid rgba(255,255,255,.18);box-shadow:0 0 0 22px rgba(255,255,255,.06)}
+.disco{position:absolute;left:20px;bottom:-26px;width:58px;height:58px;border-radius:50%;background:var(--c);border:4px solid #fff;display:flex;align-items:center;justify-content:center;color:#fff}
+.disco svg{width:28px;height:28px;stroke-width:1.8}
+.rot{position:absolute;left:20px;top:16px;color:#fff;font-size:11px;font-weight:700;letter-spacing:.22em;text-transform:uppercase}
+.num{position:absolute;right:18px;top:12px;color:rgba(255,255,255,.9);font-size:30px;font-weight:700;letter-spacing:-.02em}
+.q{flex:1;display:flex;align-items:center;padding:38px 22px 8px;font-size:clamp(21px,6.4vw,28px);line-height:1.24;font-weight:700;color:var(--ink)}
+.pe{display:flex;align-items:center;justify-content:space-between;padding:12px 16px 16px;border-top:1px dashed var(--rule);font-size:12px;color:var(--mut);gap:8px}
+.pe .dica{display:flex;align-items:center;gap:6px;font-weight:600;color:var(--c)}
+.marca{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--rule);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--mut);flex:none}
+.marca.on{background:var(--c);border-color:var(--c);color:#fff}
+.verso{transform:rotateY(180deg);background:#FFFDF9}
+.verso .topo{display:flex;align-items:center;gap:10px;padding:16px 18px 10px;border-bottom:3px solid var(--c)}
+.verso .topo .mini{width:34px;height:34px;border-radius:50%;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center}
+.verso .topo .mini svg{width:18px;height:18px}
+.verso .topo b{font-size:14px;line-height:1.25;color:var(--ink)}
+.verso .corpo{flex:1;overflow:auto;padding:12px 18px;display:flex;flex-direction:column;gap:12px}
+.lbl{font-size:10.5px;font-weight:700;letter-spacing:.2em;color:var(--c);text-transform:uppercase;margin-bottom:3px}
+.verso p{font-size:15px;line-height:1.45;color:var(--ink)}
+.verso .dac{background:var(--bgc);border-radius:14px;padding:10px 12px}
+.verso .dac p{font-weight:600}
+.verso .fonte{font-size:11.5px;color:var(--mut);line-height:1.35}
+.barra{display:flex;align-items:center;justify-content:center;gap:12px;padding:6px 16px 14px;flex:none}
+.cont{font-size:13px;color:var(--mut);font-weight:600;min-width:64px;text-align:center}
+.nav{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--rule);background:#fff;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+.sortear{height:50px;padding:0 22px;border-radius:25px;border:0;background:var(--or);color:#fff;display:flex;align-items:center;gap:8px;font:700 15px Poppins}
+.sortear:active,.nav:active,.marca:active{transform:scale(.96)}
+.vazio{position:absolute;inset:0;display:none;align-items:center;justify-content:center;text-align:center;padding:30px;color:var(--mut);font-size:15px;line-height:1.5}
+.ajuda{position:fixed;inset:0;background:rgba(27,21,18,.86);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.ajuda[hidden]{display:none}
+.ajuda .folha{background:var(--bg);width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px calc(20px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}
+.ajuda h2{font-size:21px;line-height:1.2}.ajuda h2 em{font-style:normal;color:var(--or)}
+.ajuda .lede{font-size:13.5px;color:var(--body);margin:6px 0 14px;line-height:1.45}
+.passo{display:flex;gap:12px;align-items:flex-start;margin-bottom:12px}
+.passo i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--or);color:#fff;font:700 14px/30px Poppins;text-align:center;font-style:normal}
+.passo p{font-size:14.5px;line-height:1.4}
+.legenda{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 16px}
+.legenda span{display:flex;align-items:center;gap:5px;font-size:12px;font-weight:600;padding:4px 10px;border-radius:14px;color:#fff;background:var(--c)}
+.legenda svg{width:14px;height:14px}
+.ok{width:100%;height:50px;border-radius:25px;border:0;background:var(--ink);color:#fff;font:700 15px Poppins}
+.relogio{position:absolute;left:16px;bottom:-1px}
+@media (min-width:760px){.carta{width:380px;margin-left:-190px}h1{font-size:22px}}
+@media (prefers-reduced-motion:reduce){.carta .flip{transition:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><img src="logo-gt-mark.png" alt=""><span>GINO TERENTIM<br>RETHINKING LEARNING</span></div>
+  <h1>Perguntas que <em>provocam decisões</em></h1>
+  <div class="sub">Imersão DAC · ONS · 07/12/2026 · framework Cynefin</div>
+  <div class="hbtn"><button id="bTempo" aria-label="Cronômetro de 7 minutos"><svg class="i" viewBox="0 0 24 24"><line x1="10" x2="14" y1="2" y2="2" /> <line x1="12" x2="15" y1="14" y2="11" /> <circle cx="12" cy="14" r="8" /></svg><span id="tTempo">7:00</span></button><button id="bAjuda" aria-label="Como jogar"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" /> <path d="M12 16v-4" /> <path d="M12 8h.01" /></svg></button></div>
+</header>
+<nav class="filtros" id="filtros"></nav>
+<main class="palco" id="palco"><div class="vazio" id="vazio">Nenhuma pergunta marcada ainda.<br>Toque no marcador de uma carta para guardá-la aqui.</div></main>
+<div class="barra">
+  <button class="nav" id="bAnt" aria-label="Anterior"><svg class="i" viewBox="0 0 24 24"><path d="m15 18-6-6 6-6" /></svg></button>
+  <span class="cont" id="cont">1 / 34</span>
+  <button class="sortear" id="bSortear"><svg class="i" viewBox="0 0 24 24"><path d="M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22" /> <path d="m18 2 4 4-4 4" /> <path d="M2 6h1.9c1.5 0 2.9.9 3.6 2.2" /> <path d="M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8" /> <path d="m18 14 4 4-4 4" /></svg>Sortear</button>
+  <button class="nav" id="bProx" aria-label="Próxima"><svg class="i" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6" /></svg></button>
+</div>
+<div class="ajuda" id="ajuda">
+  <div class="folha">
+    <h2>Como usar <em>as cartas</em></h2>
+    <p class="lede">Sete minutos de perguntas antes do quadro 08. Elas não pedem resposta certa: servem para fazer aparecer as decisões que a DAC precisa tomar.</p>
+    <div class="passo"><i>1</i><p><b>Deslize</b> as cartas ou toque em <b>Sortear</b>. Cada pessoa escolhe uma pergunta.</p></div>
+    <div class="passo"><i>2</i><p><b>Leia</b> a pergunta em voz alta para o grupo.</p></div>
+    <div class="passo"><i>3</i><p><b>Conversem</b> um minuto: que decisão da DAC essa pergunta faz aparecer?</p></div>
+    <div class="passo"><i>4</i><p><b>Toque</b> na carta para ver a explicação e a provocação para a DAC.</p></div>
+    <div class="passo"><i>5</i><p><b>Marque</b> as perguntas que revelaram decisões. Elas ficam em Marcadas.</p></div>
+    <div class="legenda" id="legenda"></div>
+    <button class="ok" id="bOk">Começar</button>
+  </div>
+</div>
+<script>
+const CATS = [{"k": "decidir", "nome": "Decidir", "icon": "git-fork", "cor": "#2F6B6F"}, {"k": "pressupostos", "nome": "Pressupostos", "icon": "scan-search", "cor": "#7A4E6D"}, {"k": "futuro", "nome": "Futuro", "icon": "telescope", "cor": "#35608F"}, {"k": "coragem", "nome": "Coragem", "icon": "flame", "cor": "#B04A1C"}, {"k": "foco", "nome": "Foco", "icon": "target", "cor": "#B5781E"}, {"k": "parceria", "nome": "Parceria", "icon": "handshake", "cor": "#5E7D52"}, {"k": "dac", "nome": "DAC 2030", "icon": "landmark", "cor": "#8E3B50"}];
+const CARDS = [{"id": "c01", "cat": "decidir", "q": "E se esta não for uma decisão de sim ou não?", "why": "Decisões apresentadas como sim ou não escondem as alternativas. Abrir a pergunta (\"quais são as melhores formas de...?\") obriga o grupo a enxergar ao menos três caminhos.", "dac": "Pense numa escolha da DAC que hoje aparece como aprovar ou rejeitar. Que terceira opção ainda não foi considerada?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c02", "cat": "decidir", "q": "Se nenhuma das opções atuais existisse, o que faríamos?", "why": "Imaginar que as opções em disputa desapareceram força a criação de possibilidades novas. Depois, as novas são comparadas com as antigas.", "dac": "Escolha uma decisão do triênio e apague as duas opções de sempre. O que surge no lugar delas?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c03", "cat": "decidir", "q": "Qual é a opção contraintuitiva?", "why": "Incluir uma opção que contraria todas as outras raramente se torna a escolha final, mas desloca o pensamento para fora do óbvio (Paul Sloane).", "dac": "Qual seria a decisão mais improvável para a DAC em 2027, e o que ela ensinaria sobre as demais?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c04", "cat": "decidir", "q": "O que alguém de fora faria no nosso lugar?", "why": "Quem está fora do problema não carrega a história nem os vínculos com as escolhas passadas. A perspectiva externa revela o que a rotina naturalizou.", "dac": "Se uma diretoria recém-chegada assumisse a DAC amanhã, que decisão ela tomaria na primeira semana?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c05", "cat": "decidir", "q": "Como vamos explicar esta decisão daqui a cinco anos?", "why": "Pensar na explicação que será dada depois obriga a examinar agora os motivos, as evidências e os riscos aceitos.", "dac": "As decisões de um ciclo podem ser examinadas anos depois, já sob outra gestão. O que precisa estar registrado hoje para que a escolha se sustente?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c06", "cat": "decidir", "q": "O que a DAC de 2030 decidiria?", "why": "A pergunta do \"eu do futuro\" desloca o horizonte: como a decisão será vista em dez minutos, dez meses e dez anos (regra 10/10/10, de Suzy Welch)?", "dac": "Que decisão adiada hoje a DAC de 2030 gostaria que tivesse sido tomada em 2027?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c07", "cat": "pressupostos", "q": "Por que acreditamos no que acreditamos?", "why": "É a \"pergunta jugular\", nas palavras do físico Arno Penzias, Prêmio Nobel: ela examina a base das convicções, e não as convicções em si.", "dac": "Que certeza sobre o trabalho da DAC nunca foi posta à prova?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c08", "cat": "pressupostos", "q": "E se o oposto for verdade?", "why": "Considerar o oposto é uma técnica de redução de vieses: não garante a melhor escolha, mas abre o pensamento para além do primeiro impulso.", "dac": "Escolha uma premissa do planejamento de 2027 e inverta-a. O que mudaria nas decisões?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c09", "cat": "pressupostos", "q": "Estamos pensando como soldados ou como exploradores?", "why": "O soldado defende a posição que já tem; o explorador quer o mapa mais fiel do terreno, mesmo que contrarie o que pensava (Julia Galef).", "dac": "Em que tema a DAC tem defendido uma posição em vez de explorar o terreno?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c10", "cat": "pressupostos", "q": "O que gostaríamos que fosse verdade?", "why": "O viés de desejabilidade faz acreditar em algo porque se quer que seja verdade. Nomear o desejo ajuda a separá-lo da evidência.", "dac": "Que hipótese sobre o orçamento ou sobre as equipes do triênio parece verdadeira só porque seria conveniente?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c11", "cat": "pressupostos", "q": "O que estamos deixando de ver?", "why": "Uma das cinco perguntas de uso geral para pensar melhor. Ela convida a procurar o dado, a pessoa ou a área que ficou fora da conversa.", "dac": "Que área do ONS, ou que força externa, ainda não entrou nas decisões da DAC?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c12", "cat": "futuro", "q": "Como seria a área que faria o trabalho da DAC de outro jeito em 2030?", "why": "Adaptação da pergunta \"como nos tornamos a empresa que nos tiraria do mercado?\": imaginar uma ameaça que ainda não existe para se antecipar a ela.", "dac": "Com IA, agentes e novos modelos de serviço, o que essa área faria diferente, e que decisão isso pede à DAC agora?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c13", "cat": "futuro", "q": "Se um oráculo pudesse responder sobre a DAC de 2030, o que perguntaríamos?", "why": "As perguntas feitas ao oráculo revelam as incertezas críticas. Depois, o trabalho é responder a elas, porque o oráculo é o próprio grupo.", "dac": "Escolham a pergunta mais importante para o oráculo. Que decisão de 2027 ela exige?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c14", "cat": "futuro", "q": "Como nos preparamos para a terceira onda?", "why": "Não a onda em que se está, nem a que já se vê quebrar: a grande, que ainda vai se formar.", "dac": "Qual é a terceira onda para os serviços corporativos do ONS, depois da reforma tributária e da primeira fase da IA?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c15", "cat": "futuro", "q": "O que a próxima geração pensaria do que decidimos hoje?", "why": "Inspirada no princípio da sétima geração, dos povos iroqueses: toda decisão considera quem virá depois.", "dac": "Que decisão da DAC tem efeito que ultrapassa 2030, nas pessoas, nos prédios ou nos contratos?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c16", "cat": "coragem", "q": "O que tentaríamos se soubéssemos que não poderíamos falhar?", "why": "A pergunta preferida do Vale do Silício para identificar possibilidades ousadas antes que o medo as descarte.", "dac": "Que aposta do triênio a DAC deixaria de fazer só por receio de errar?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c17", "cat": "coragem", "q": "Qual é o pior que pode acontecer, e como nos recuperaríamos?", "why": "Tornar o medo específico costuma reduzi-lo. Pensar na recuperação mostra que o fracasso raramente é absoluto (Jonathan Fields).", "dac": "Escolha a decisão que mais preocupa o grupo. Qual seria o pior desfecho, e qual seria o plano de recuperação?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c18", "cat": "coragem", "q": "Qual é o menor passo que já podemos dar?", "why": "Passos pequenos e seguros antes do grande salto. No framework Cynefin, é a sonda do domínio complexo: um experimento pequeno que mostra o caminho.", "dac": "Que experimento de três meses, em 2027, prepararia uma decisão grande de 2028?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c19", "cat": "foco", "q": "Estamos perseguindo borboletas?", "why": "Perseguir borboletas é ter uma ideia nova atrás da outra sem dar sequência a nenhuma. Para avançar, é preciso escolher uma borboleta e fixá-la.", "dac": "A DAC vai escolher de cinco a sete macrotemas para 2027. Que ideias novas competem com a conclusão do que já começou?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c20", "cat": "foco", "q": "O que devemos parar de fazer?", "why": "É o \"abandono sistemático\" de Peter Drucker: abrir espaço para o novo exige decidir o que deixa de existir.", "dac": "Que atividade da DAC deixaria de fazer falta se fosse encerrada em 2027?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c21", "cat": "foco", "q": "Qual é a única coisa que, feita, tornaria todo o resto mais fácil ou desnecessário?", "why": "A pergunta de foco de Gary Keller, para o começo de qualquer desafio ou projeto.", "dac": "Para o triênio da DAC, qual é essa única coisa?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c22", "cat": "foco", "q": "Que regra já perdeu o sentido e deveria ser eliminada?", "why": "Pergunta de Lisa Bodell para liberar energia: regras que sobreviveram ao motivo que as criou consomem tempo de todos.", "dac": "Que regra, rito ou aprovação da DAC existe hoje só porque sempre existiu?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c23", "cat": "foco", "q": "O que realmente importa agora?", "why": "Uma das perguntas essenciais de James Ryan, de Harvard. Vale para uma reunião, um projeto e um ciclo inteiro de planejamento.", "dac": "Diante de tudo o que a DAC pode decidir hoje, o que realmente importa para 2027?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c24", "cat": "parceria", "q": "Todas as gerências estão inseridas nesta decisão?", "why": "As áreas de suporte dependem umas das outras: uma decisão boa para uma gerência pode criar trabalho para a vizinha.", "dac": "Para cada decisão do quadro: está boa para todas as gerências? Quem precisa ser ouvido antes?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}, {"id": "c25", "cat": "parceria", "q": "Como formaríamos uma parceria mais forte entre as gerências?", "why": "Parcerias fortes nascem de perguntas sobre o que o outro precisa, antes de perguntas sobre o que se quer dele.", "dac": "Que decisão de 2027 só funciona se duas ou mais gerências a tomarem juntas?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c26", "cat": "parceria", "q": "E se trocássemos o julgamento pela curiosidade?", "why": "Diante de uma posição diferente, a pergunta curiosa (\"o que você vê que eu não vejo?\") produz mais do que a crítica.", "dac": "Em que decisão a DAC ganharia ao perguntar mais às outras diretorias, antes de decidir?", "fonte": "Warren Berger, The Book of Beautiful Questions (2018)"}, {"id": "c27", "cat": "dac", "q": "O que a DAC construiu no triênio que precisa ser mantido e evoluir?", "why": "Conquistas também pedem decisão: manter certificações, prédios e serviços exige investimento, responsável e prazo.", "dac": "Que conquista recente corre o risco de se perder sem uma decisão explícita em 2027?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}, {"id": "c28", "cat": "dac", "q": "Como será o quadro de pessoas da DAC em 2030?", "why": "O orçamento de pessoal do triênio começa a ser construído no início de 2027. Decidir o dimensionamento é decidir como a organização vai funcionar.", "dac": "Que perfil, quantidade e conhecimento crítico a DAC vai precisar em 2030, e o que isso pede já em 2027?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}, {"id": "c29", "cat": "dac", "q": "Quem decide o orçamento de pessoal de cada área?", "why": "Quando o orçamento de pessoal fica centralizado, as escolhas parecem de uma só área. Distribuir a responsabilidade muda a conversa.", "dac": "Que decisão a DAC precisa tomar para que cada gerência responda pelo próprio orçamento de pessoal?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}, {"id": "c30", "cat": "dac", "q": "Que decisão sobre IA e agentes a DAC precisa tomar em 2027?", "why": "O uso de agentes nas rotinas corporativas ainda é inicial. Quem decide cedo escolhe o ritmo; quem decide tarde segue o ritmo dos outros.", "dac": "Em que rotina da DAC um piloto de IA em 2027 prepararia a decisão de escala no triênio?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}, {"id": "c31", "cat": "dac", "q": "Que estrutura a DAC precisa ter em 2030?", "why": "Direção, equipes e estrutura do triênio são o que a proposta orçamentária precisa traduzir, com menos incerteza reservada sem destino.", "dac": "Que decisão sobre estrutura precisa estar tomada antes de a proposta orçamentária ser escrita?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}, {"id": "c32", "cat": "dac", "q": "Que decisão de 2027 será examinada daqui a alguns anos?", "why": "A fiscalização chega anos depois do ciclo. A decisão bem registrada protege a organização e quem vier a responder por ela.", "dac": "Que registro, parecer ou indicador precisa acompanhar cada grande decisão de 2027?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}, {"id": "c33", "cat": "dac", "q": "Onde a DAC precisa do patrocínio do diretor?", "why": "Áreas de suporte muitas vezes precisam dizer não ou propor alternativas às demais diretorias. O patrocínio dá peso a essa conversa.", "dac": "Que decisão do triênio só avança com o diretor junto ao conselho, às demais diretorias ou ao órgão regulador?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}, {"id": "c34", "cat": "dac", "q": "Como a DAC vai mostrar o que entrega, antes que perguntem?", "why": "Indicadores de desempenho dão visibilidade ao trabalho das áreas de suporte, lembradas sobretudo quando algo falha.", "dac": "Que decisão sobre indicadores a DAC precisa tomar para que 2027 termine com as entregas visíveis?", "fonte": "Conversas com a liderança da DAC, novembro de 2026"}];
+const ICON = {"git-fork": "<circle cx=\"12\" cy=\"18\" r=\"3\" /> <circle cx=\"6\" cy=\"6\" r=\"3\" /> <circle cx=\"18\" cy=\"6\" r=\"3\" /> <path d=\"M18 9v2c0 .6-.4 1-1 1H7c-.6 0-1-.4-1-1V9\" /> <path d=\"M12 12v3\" />", "scan-search": "<path d=\"M3 7V5a2 2 0 0 1 2-2h2\" /> <path d=\"M17 3h2a2 2 0 0 1 2 2v2\" /> <path d=\"M21 17v2a2 2 0 0 1-2 2h-2\" /> <path d=\"M7 21H5a2 2 0 0 1-2-2v-2\" /> <circle cx=\"12\" cy=\"12\" r=\"3\" /> <path d=\"m16 16-1.9-1.9\" />", "telescope": "<path d=\"m10.065 12.493-6.18 1.318a.934.934 0 0 1-1.108-.702l-.537-2.15a1.07 1.07 0 0 1 .691-1.265l13.504-4.44\" /> <path d=\"m13.56 11.747 4.332-.924\" /> <path d=\"m16 21-3.105-6.21\" /> <path d=\"M16.485 5.94a2 2 0 0 1 1.455-2.425l1.09-.272a1 1 0 0 1 1.212.727l1.515 6.06a1 1 0 0 1-.727 1.213l-1.09.272a2 2 0 0 1-2.425-1.455z\" /> <path d=\"m6.158 8.633 1.114 4.456\" /> <path d=\"m8 21 3.105-6.21\" /> <circle cx=\"12\" cy=\"13\" r=\"2\" />", "flame": "<path d=\"M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z\" />", "target": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <circle cx=\"12\" cy=\"12\" r=\"6\" /> <circle cx=\"12\" cy=\"12\" r=\"2\" />", "handshake": "<path d=\"m11 17 2 2a1 1 0 1 0 3-3\" /> <path d=\"m14 14 2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4\" /> <path d=\"m21 3 1 11h-2\" /> <path d=\"M3 3 2 14l6.5 6.5a1 1 0 1 0 3-3\" /> <path d=\"M3 4h8\" />", "landmark": "<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /> <line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /> <line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /> <line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /> <line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /> <polygon points=\"12 2 20 7 4 7\" />", "bookmark": "<path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16z\" />", "bookmark-check": "<path d=\"m19 21-7-4-7 4V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2Z\" /> <path d=\"m9 10 2 2 4-4\" />", "shuffle": "<path d=\"M2 18h1.4c1.3 0 2.5-.6 3.3-1.7l6.1-8.6c.7-1.1 2-1.7 3.3-1.7H22\" /> <path d=\"m18 2 4 4-4 4\" /> <path d=\"M2 6h1.9c1.5 0 2.9.9 3.6 2.2\" /> <path d=\"M22 18h-5.9c-1.3 0-2.6-.7-3.3-1.8l-.5-.8\" /> <path d=\"m18 14 4 4-4 4\" />", "timer": "<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\" /> <line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\" /> <circle cx=\"12\" cy=\"14\" r=\"8\" />", "info": "<circle cx=\"12\" cy=\"12\" r=\"10\" /> <path d=\"M12 16v-4\" /> <path d=\"M12 8h.01\" />", "x": "<path d=\"M18 6 6 18\" /> <path d=\"m6 6 12 12\" />", "chevron-left": "<path d=\"m15 18-6-6 6-6\" />", "chevron-right": "<path d=\"m9 18 6-6-6-6\" />", "lightbulb": "<path d=\"M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5\" /> <path d=\"M9 18h6\" /> <path d=\"M10 22h4\" />", "layers": "<path d=\"m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z\" /> <path d=\"m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65\" /> <path d=\"m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65\" />", "rotate-ccw": "<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\" /> <path d=\"M3 3v5h5\" />", "hand": "<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\" /> <path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\" /> <path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\" /> <path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\" />"};
+const svg = n => `<svg class="i" viewBox="0 0 24 24">${ICON[n]}</svg>`;
+const CAT = Object.fromEntries(CATS.map(c => [c.k, c]));
+const mix = (h, t) => { const a = [1,3,5].map(i => parseInt(h.substr(i,2),16)); return '#' + a.map(v => Math.round(v + (255 - v) * t).toString(16).padStart(2,'0')).join(''); };
+const LS = { get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch(e){ return d; } },
+             set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch(e){} } };
+let marcadas = new Set(LS.get('dac-marcadas', []));
+let filtro = 'todas', lista = CARDS.slice(), pos = 0, vel = 0, anim = null, els = [];
+const palco = document.getElementById('palco');
+
+function chips(){
+  const f = document.getElementById('filtros');
+  const n = k => k === 'todas' ? CARDS.length : k === 'marcadas' ? marcadas.size : CARDS.filter(c => c.cat === k).length;
+  const it = [{k:'todas', nome:'Todas', icon:'layers', cor:'#2A211C'}, ...CATS, {k:'marcadas', nome:'Marcadas', icon:'bookmark-check', cor:'#E5662C'}];
+  f.innerHTML = it.map(c => `<button class="chip ${filtro===c.k?'on':''}" style="--c:${c.cor}" data-k="${c.k}">${svg(c.icon)}${c.nome} <span class="n">${n(c.k)}</span></button>`).join('');
+  f.querySelectorAll('.chip').forEach(b => b.onclick = () => { filtro = b.dataset.k; montar(); });
+}
+function montar(){
+  lista = filtro === 'todas' ? CARDS.slice() : filtro === 'marcadas' ? CARDS.filter(c => marcadas.has(c.id)) : CARDS.filter(c => c.cat === filtro);
+  els.forEach(e => e.remove()); els = [];
+  document.getElementById('vazio').style.display = lista.length ? 'none' : 'flex';
+  lista.forEach((c, i) => {
+    const k = CAT[c.cat], d = document.createElement('div');
+    d.className = 'carta'; d.style.setProperty('--c', k.cor); d.style.setProperty('--bgc', mix(k.cor, .88));
+    const num = String(CARDS.indexOf(c) + 1).padStart(2, '0');
+    d.innerHTML = `<div class="flip">
+      <div class="face frente"><div class="faixa"><div class="deco"></div><span class="rot">${k.nome}</span><span class="num">${num}</span><div class="disco">${svg(k.icon)}</div></div>
+        <div class="q">${c.q}</div>
+        <div class="pe"><span class="dica">${svg('lightbulb')}Toque para ver a dica</span><button class="marca" aria-label="Marcar">${svg('bookmark')}</button></div></div>
+      <div class="face verso"><div class="topo"><span class="mini">${svg(k.icon)}</span><b>${c.q}</b></div>
+        <div class="corpo"><div><div class="lbl">Por que perguntar</div><p>${c.why}</p></div>
+          <div class="dac"><div class="lbl">Para a DAC</div><p>${c.dac}</p></div>
+          <div class="fonte">Fonte: ${c.fonte}</div></div>
+        <div class="pe"><span class="dica">${svg('rotate-ccw')}Toque para voltar à pergunta</span><button class="marca" aria-label="Marcar">${svg('bookmark')}</button></div></div></div>`;
+    d.querySelectorAll('.marca').forEach(b => b.addEventListener('click', ev => { ev.stopPropagation(); marcar(c.id); }));
+    palco.appendChild(d); els.push(d);
+  });
+  pos = 0; vel = 0; pintarMarcas(); chips(); render();
+}
+function marcar(id){
+  marcadas.has(id) ? marcadas.delete(id) : marcadas.add(id);
+  LS.set('dac-marcadas', [...marcadas]); pintarMarcas(); chips();
+  if (navigator.vibrate) navigator.vibrate(12);
+}
+function pintarMarcas(){
+  els.forEach((e, i) => { const on = marcadas.has(lista[i].id);
+    e.querySelectorAll('.marca').forEach(b => { b.classList.toggle('on', on); b.innerHTML = svg(on ? 'bookmark-check' : 'bookmark'); }); });
+}
+const N = () => lista.length;
+const wrap = x => { const n = N(); return ((x % n) + n) % n; };
+function dist(i){ const n = N(); let d = i - wrap(pos); if (d > n/2) d -= n; if (d < -n/2) d += n; return d; }
+let ultimo = -1;
+function render(){
+  if (!N()) { document.getElementById('cont').textContent = '0 / 0'; return; }
+  const W = palco.clientWidth;
+  els.forEach((e, i) => {
+    const d = dist(i), a = Math.abs(d);
+    if (a > 3.2) { e.style.visibility = 'hidden'; return; }
+    e.style.visibility = 'visible';
+    const x = Math.sign(d) * Math.min(a, 1) * W * .62 + Math.sign(d) * Math.max(0, a - 1) * W * .12;
+    const s = 1 - Math.min(a, 2.5) * .11, r = -Math.max(-1, Math.min(1, d)) * 34;
+    e.style.transform = `translate3d(${x}px,-50%,${-a * 120}px) rotateY(${r}deg) scale(${s})`;
+    e.style.zIndex = String(100 - Math.round(a * 10));
+    e.style.opacity = String(Math.max(0, 1 - Math.max(0, a - 1.6) * .6));
+    e.style.filter = a > .5 ? `saturate(${1 - Math.min(a, 2) * .25})` : 'none';
+    e.style.setProperty('--fade', String(Math.max(0, 1 - a * 1.6)));
+  });
+  const cur = Math.round(wrap(pos)) % N();
+  document.getElementById('cont').textContent = `${cur + 1} / ${N()}`;
+  if (cur !== ultimo) { if (ultimo >= 0 && navigator.vibrate) navigator.vibrate(4); ultimo = cur; els.forEach((e, i) => { if (i !== cur) e.classList.remove('virada'); }); }
+}
+// arrastar com inércia
+let arr = null;
+palco.addEventListener('pointerdown', e => { if (!N()) return; cancelAnimationFrame(anim); arr = {x: e.clientX, y: e.clientY, p: pos, t: performance.now(), lx: e.clientX, lt: performance.now(), v: 0, mov: false}; palco.setPointerCapture(e.pointerId); });
+palco.addEventListener('pointermove', e => {
+  if (!arr) return; const W = palco.clientWidth * .56, dx = e.clientX - arr.x;
+  if (Math.abs(dx) > 6) arr.mov = true;
+  pos = arr.p - dx / W;
+  const now = performance.now(), dt = Math.max(1, now - arr.lt);
+  arr.v = .7 * arr.v + .3 * (-(e.clientX - arr.lx) / W / dt * 1000); arr.lx = e.clientX; arr.lt = now; render();
+});
+palco.addEventListener('pointerup', e => {
+  if (!arr) return; const a = arr; arr = null;
+  if (!a.mov) { tocar(e); return; }
+  vel = a.v; inercia();
+});
+palco.addEventListener('pointercancel', () => { arr = null; inercia(); });
+function inercia(){
+  let t0 = performance.now();
+  const passo = now => {
+    const dt = Math.min(.05, (now - t0) / 1000); t0 = now;
+    pos += vel * dt; vel *= Math.pow(.06, dt);
+    if (Math.abs(vel) < 1.2) { encaixar(); return; }
+    render(); anim = requestAnimationFrame(passo);
+  };
+  anim = requestAnimationFrame(passo);
+}
+function encaixar(alvo){
+  const ini = pos, fim = alvo !== undefined ? alvo : Math.round(pos), dur = alvo !== undefined ? 2600 : 380, t0 = performance.now();
+  const ease = alvo !== undefined ? (t => 1 - Math.pow(1 - t, 4)) : (t => 1 - Math.pow(1 - t, 3));
+  cancelAnimationFrame(anim);
+  const passo = now => { const t = Math.min(1, (now - t0) / dur); pos = ini + (fim - ini) * ease(t); render(); if (t < 1) anim = requestAnimationFrame(passo); };
+  anim = requestAnimationFrame(passo);
+}
+function tocar(e){
+  const hit = document.elementFromPoint(e.clientX, e.clientY); const el = hit && hit.closest('.carta'); if (!el) return;
+  if (hit.closest('.marca')) return;
+  const i = els.indexOf(el), d = dist(i);
+  if (Math.abs(d) < .5) el.classList.toggle('virada');
+  else encaixar(pos + d);
+}
+function ir(k){ if (N()) encaixar(Math.round(pos) + k); }
+document.getElementById('bAnt').onclick = () => ir(-1);
+document.getElementById('bProx').onclick = () => ir(1);
+document.getElementById('bSortear').onclick = () => {
+  if (N() < 2) return; els.forEach(e => e.classList.remove('virada'));
+  const atual = Math.round(wrap(pos)); let alvo; do { alvo = Math.floor(Math.random() * N()); } while (alvo === atual);
+  const voltas = N() * (2 + Math.floor(Math.random() * 2));
+  encaixar(Math.round(pos) + voltas + ((alvo - atual + N()) % N()));
+};
+document.addEventListener('keydown', e => { if (e.key === 'ArrowRight') ir(1); if (e.key === 'ArrowLeft') ir(-1);
+  if (e.key === ' ') { const cur = Math.round(wrap(pos)) % N(); els[cur] && els[cur].classList.toggle('virada'); e.preventDefault(); } });
+window.addEventListener('resize', render);
+// cronômetro de 7 minutos
+let resta = 420, rel = null;
+const tTempo = document.getElementById('tTempo'), bTempo = document.getElementById('bTempo');
+const mostra = () => tTempo.textContent = `${Math.floor(resta / 60)}:${String(resta % 60).padStart(2, '0')}`;
+bTempo.onclick = () => {
+  if (rel) { clearInterval(rel); rel = null; bTempo.classList.remove('on'); if (resta <= 0) { resta = 420; mostra(); } return; }
+  if (resta <= 0) resta = 420;
+  bTempo.classList.add('on');
+  rel = setInterval(() => { resta--; mostra(); if (resta <= 0) { clearInterval(rel); rel = null; tTempo.textContent = 'Fim'; if (navigator.vibrate) navigator.vibrate([200, 100, 200]); } }, 1000);
+};
+// ajuda
+const aj = document.getElementById('ajuda');
+document.getElementById('legenda').innerHTML = CATS.map(c => `<span style="--c:${c.cor}">${svg(c.icon)}${c.nome}</span>`).join('');
+document.getElementById('bAjuda').onclick = () => aj.hidden = false;
+document.getElementById('bOk').onclick = () => { aj.hidden = true; LS.set('dac-ajuda', 1); };
+if (LS.get('dac-ajuda', 0)) aj.hidden = true;
+montar();
+</script>
+</body>
+</html>
