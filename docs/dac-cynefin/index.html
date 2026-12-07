@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cynefin · o domínio da sua mesa</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#2A211C;--body:#4A4038;--bg:#F6F2EC;--or:#E5662C;--rule:#E2D9CD}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Poppins,system-ui,sans-serif;color:var(--ink)}
+main{max-width:760px;margin:0 auto;padding:22px 16px 40px}
+.ey{font-size:12px;letter-spacing:.18em;font-weight:700;color:#B5781E}
+h1{font-size:26px;line-height:1.2;margin:6px 0 4px}h1 em{font-style:normal;color:var(--or)}
+p.l{color:var(--body);margin:0 0 16px}
+.map{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:6px}
+.d{border:0;border-radius:14px;padding:16px 12px;color:#fff;font:700 18px Poppins,sans-serif;cursor:pointer;text-align:left;opacity:.55;transition:.15s}
+.d small{display:block;font-weight:400;font-size:12.5px;opacity:.95}
+.d.on{opacity:1;outline:4px solid var(--ink);outline-offset:2px}
+.front{text-align:center;font-size:12px;color:var(--body);letter-spacing:.12em;margin:4px 0 18px}
+.box{background:#fff;border:1px solid var(--rule);border-radius:14px;padding:14px}
+pre{white-space:pre-wrap;font:14.5px/1.5 Poppins,sans-serif;margin:0;color:var(--body)}
+pre b{color:var(--or)}
+button.cp{margin-top:12px;width:100%;border:0;border-radius:12px;background:var(--or);color:#fff;font:700 17px Poppins,sans-serif;padding:14px;cursor:pointer}
+.ok{text-align:center;color:#4E8A3E;font-weight:600;min-height:22px;margin-top:6px}
+footer{margin-top:22px;font-size:12px;color:#8D8377}
+</style></head><body><main>
+<div class="ey">IMERSÃO DAC · DIA 1 · FRAMEWORK CYNEFIN</div>
+<h1>O domínio <em>da sua mesa</em></h1>
+<p class="l">Toque no domínio da sua mesa, copie o prompt e cole na ferramenta de IA que você usa. Depois, a mesa explica o domínio às outras em 3 minutos.</p>
+<div class="map">
+ <button class="d" data-d="Complexo" style="background:#2D73B5">Complexo<small>mesa ao fundo, à esquerda</small></button>
+ <button class="d" data-d="Complicado" style="background:#0E7C55">Complicado<small>mesa ao fundo, à direita</small></button>
+ <button class="d" data-d="Caótico" style="background:#B04A1C">Caótico<small>mesa à frente, à esquerda</small></button>
+ <button class="d" data-d="Claro" style="background:#B5781E">Claro<small>mesa à frente, à direita</small></button>
+</div>
+<div class="front">▲ FUNDO DA SALA · FRENTE DA SALA, TELA E FACILITADOR ▼</div>
+<div class="box"><pre id="p"></pre><button class="cp" id="c">Copiar o prompt</button><div class="ok" id="ok"></div></div>
+<footer>Fonte do framework: David J. Snowden e Mary E. Boone, “A Leader’s Framework for Decision Making”, Harvard Business Review, novembro de 2007. Gino Terentim · Rethinking Learning.</footer>
+</main>
+<script>
+const T = d => `Você é especialista no framework Cynefin, de Dave Snowden. Explique o domínio ${d} para a equipe de gestão da área corporativa (pessoas, orçamento, compras, contratos, instalações, jurídico e tecnologia) de uma organização do setor elétrico brasileiro. Responda em português, em no máximo 220 palavras, exatamente neste formato:
+
+1. O que é o domínio ${d}, em uma frase: como se relacionam causa e efeito.
+2. Como decidir: a sequência de ação do domínio, em linguagem simples.
+3. Tipo de prática: melhor prática, boa prática, prática emergente ou prática inédita.
+4. Três sinais de que uma decisão está neste domínio.
+5. Dois exemplos de decisões de uma área corporativa que estão neste domínio.
+6. O erro mais comum ao tratar uma decisão deste domínio como se fosse de outro.
+
+Use linguagem direta, sem jargão, e cite a fonte: Snowden e Boone, “A Leader's Framework for Decision Making”, Harvard Business Review, 2007.`;
+let cur = "Complexo";
+const P = document.getElementById("p"), OK = document.getElementById("ok");
+function show(d){cur=d;document.querySelectorAll(".d").forEach(b=>b.classList.toggle("on",b.dataset.d===d));
+ P.innerHTML = T(d).replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c])).split(d).join("<b>"+d+"</b>");OK.textContent="";}
+document.querySelectorAll(".d").forEach(b=>b.onclick=()=>show(b.dataset.d));
+document.getElementById("c").onclick=async()=>{const t=T(cur);
+ try{await navigator.clipboard.writeText(t);}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove();}
+ OK.textContent="Prompt do domínio "+cur+" copiado. Cole na sua ferramenta de IA.";};
+const q=new URLSearchParams(location.search).get("d"); show(["Claro","Complicado","Complexo","Caótico"].includes(q)?q:"Complexo");
+</script></body></html>
